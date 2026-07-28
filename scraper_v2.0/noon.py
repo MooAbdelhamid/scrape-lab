@@ -77,7 +77,7 @@ class NoonProductParser:
 
     def extract_seller(self, soup):
 
-        seller = soup.find(class_=re.compile(r"soldBy"))
+        seller = soup.find(class_=re.compile(r"soldby", re.IGNORECASE))
 
         if seller:
             return seller.get_text(strip=True)
@@ -98,18 +98,18 @@ class NoonProductParser:
             "recently_sold": None,
         }
 
-        product_info = soup.find("div", class_=re.compile(r"coreDetailsCtr"))
+        product_info = soup.find(class_=re.compile(r"coredetails", re.IGNORECASE))
 
         if not product_info:
             return product
 
         # Brand
-        brand = product_info.find("a", class_=re.compile(r"brandStoreLink"))
+        brand = product_info.find(class_=re.compile(r"brandstorelink", re.IGNORECASE))
 
         product["brand"] = brand.get_text(strip=True) if brand else None
 
         # Name
-        name = product_info.find("span", class_=re.compile(r"_title"))
+        name = product_info.find(class_=re.compile(r"title", re.IGNORECASE))
 
         product["name"] = name.get_text(strip=True) if name else None
 

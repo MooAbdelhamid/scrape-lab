@@ -5,9 +5,8 @@ from pathlib import Path
 
 import pandas as pd
 from noon import NoonProductParser
-from utils.utils import create_noon_row, load_keys, reset_keys_if_old
-
 from scraper import Scraper
+from utils.utils import create_noon_row, load_keys, reset_keys_if_old
 
 # Used Paths
 PRICES_PATH = Path("data/prices_clean.csv")
@@ -69,3 +68,4 @@ for product_id, product in PRODUCTS.items():
         )
 
         keys = pd.concat([keys, key_noon], ignore_index=True)
+        break
